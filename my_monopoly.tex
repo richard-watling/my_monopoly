@@ -1,0 +1,39 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper,margin=0mm]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+
+\pagestyle{empty}
+
+% Page and layout measurements
+\newcommand{\PageW}{210mm}
+\newcommand{\PageH}{295mm}
+\newcommand{\HeaderH}{29.5mm}
+\newcommand{\FooterH}{30mm}
+\newcommand{\LeftMargin}{7.5mm}
+\newcommand{\RightMargin}{7mm}
+\newcommand{\SquareSize}{35mm}
+\newcommand{\CornerRadius}{2mm}
+
+% Remaining space after the squares is distributed evenly between rows/columns.
+\newcommand{\ColumnGap}{5.125mm}
+\newcommand{\RowGap}{5.125mm}
+
+\begin{document}
+\begin{tikzpicture}[remember picture,overlay]
+  \foreach \row in {0,...,5} {
+    \foreach \col in {0,...,4} {
+      \draw[
+        line width=0.6pt,
+        rounded corners=\CornerRadius
+      ]
+      ($
+        (current page.north west)
+        +(\LeftMargin+\col*\SquareSize+\col*\ColumnGap,
+          -\HeaderH-\row*\SquareSize-\row*\RowGap)
+      $)
+      rectangle ++(\SquareSize,-\SquareSize);
+    }
+  }
+\end{tikzpicture}
+\end{document}
